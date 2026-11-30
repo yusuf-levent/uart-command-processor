@@ -6,6 +6,7 @@
 *.lxt2
 *.fst
 *.gtkw
+/tb/sim
 
 # ModelSim / QuestaSim
 work/
@@ -41,3 +42,4 @@ Thumbs.db
 *.swo
 .vscode/
 .idea/
+
