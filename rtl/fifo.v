@@ -1,8 +1,8 @@
-// tx_fifo.v
+// fifo.v
 // 8 derinlikli, 8 bit genişliğinde FIFO (ilk giren ilk çıkar)
 // rd_data her zaman mem[rd_ptr]'ı gösterir; rd_en "aldım, sonrakine geç" demektir.
 
-module tx_fifo (
+module fifo (
     input  wire       clk,
     input  wire       rst,
     input  wire       wr_en,     // yazma isteği
