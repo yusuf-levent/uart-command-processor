@@ -14,7 +14,7 @@ tx ◄── [uart_tx] ◄───────┘
      [baud_gen] (tick16, DIVISOR = 27)
 ```
 
-### Faz 2 (FIFO + Paket + CRC-8)
+### Faz 2 (Tamamlandı — Sistem 39/39 PASS, FIFO 42/42 PASS)
 ```text
 rx ──► [uart_rx] ──► [u_rx_fifo (fifo)] ──► [rx_parser + crc8] ──► [cmd_fsm] ──► [flight_fsm]
 tx ◄── [uart_tx] ◄── [u_tx_fifo (fifo)] ◄── [tx_packetizer + crc8] ◄──┘
@@ -115,9 +115,13 @@ Tüm iç modüller `posedge clk` senkron ve **aktif-yüksek `rst`** kullanır (`
 ## Simülasyon Çalıştırma Komutları (Icarus Verilog)
 
 ```bash
-# Gerçek sistem testi (uart_top + tüm RTL modülleri)
+# Gerçek sistem testi (uart_top + tüm Faz 2 RTL modülleri)
 iverilog -g2012 -DUSE_DUT -o sim.vvp rtl/*.v tb/tb_uart_top.v
 vvp sim.vvp
+
+# Tekil FIFO testi
+iverilog -g2012 -o fifo.vvp rtl/fifo.v tb/tb_fifo.v
+vvp fifo.vvp
 
 # Sadece testbench öz-testi (loopback)
 iverilog -g2012 -o loop.vvp tb/tb_uart_top.v
